@@ -1,0 +1,4 @@
+interface:
+  display_name: "高校与科研院所求职竞争力调研"
+  short_description: "逐岗核实准入条件，追溯近年拟聘人员履历与论文，评估个人竞争力"
+  default_prompt: "用 $academic-hiring-benchmark 调研我指定单位近两年的对口岗位和拟聘人员，结合我的最新简历判断哪些岗位值得优先投。"
