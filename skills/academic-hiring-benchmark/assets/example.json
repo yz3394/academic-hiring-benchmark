@@ -1,0 +1,114 @@
+{
+  "title": "示例 · 园艺教师岗求职竞争力",
+  "since": "2025-01-01",
+  "as_of": "2026-12-15",
+  "zone_basis": "虚构的大类分区，仅供演示",
+  "units": [
+    {
+      "id": "demo",
+      "name": "示例学院（虚构）",
+      "decision": "可准备普通博士岗，先确认专业认定。只有一名可比拟聘者，无法判断常见水平。",
+      "gates": [
+        [
+          "教师岗 H01 · 园艺学",
+          "待确认",
+          "岗位表列一级学科，需核实二级学科是否可报。"
+        ]
+      ],
+      "coverage": "示例仅含一批公示，未核实本人是否到岗。",
+      "action": "确认专业目录版本、共一认定及首聘教学量。",
+      "refs": [
+        [
+          "H01 岗位表第 1 行",
+          "https://example.org/job"
+        ]
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "p1",
+      "unit": "demo",
+      "name": "候选甲（虚构）",
+      "status": "拟聘",
+      "group": "直接",
+      "event": "2025-09-21",
+      "job": "H01 普通博士 · 果实品质，拟聘后去向未核",
+      "background": "示例大学果树学博士。仅见共同通讯作者，博导待核。",
+      "assessment": "岗位和研究内容一致。首位原研一篇，另一篇为后位共一，需区分材料提交节点。",
+      "refs": [
+        [
+          "第 2 批拟聘公示第 1 行",
+          "https://example.org/result"
+        ]
+      ],
+      "checked": true,
+      "cuts": [
+        {
+          "date": "2025-07-01",
+          "basis": "报名截止，实际投递日未公开"
+        },
+        {
+          "date": "2025-05-01",
+          "basis": "早投情景，仅测时间敏感性"
+        }
+      ],
+      "papers": [
+        {
+          "key": "work-1",
+          "title": "示例研究甲",
+          "journal": "示例期刊",
+          "date": "2024-11",
+          "roles": [
+            "首位",
+            "通讯"
+          ],
+          "type": "英文原研",
+          "zone": 1,
+          "url": "https://example.org/article-a",
+          "note": "署名首位同时为通讯，只记一篇。",
+          "refs": [
+            [
+              "作者说明",
+              "https://example.org/a-notes"
+            ],
+            [
+              "分区",
+              "https://example.org/zones"
+            ]
+          ]
+        },
+        {
+          "key": "work-2",
+          "title": "示例研究乙",
+          "journal": "示例期刊",
+          "date": "2025-06-01",
+          "roles": [
+            "后位共一"
+          ],
+          "type": "英文原研",
+          "zone": null,
+          "url": "https://example.org/article-b",
+          "note": "共同贡献声明已核。"
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "name": "本人（虚构）",
+      "status": "本人",
+      "group": "本人",
+      "job": "面向 H01 教学科研岗",
+      "background": "示例简历，园艺学博士。",
+      "assessment": "缺少可核实的论文清单，暂不作定量判断。",
+      "checked": false,
+      "cuts": [
+        {
+          "date": "2026-12-15",
+          "basis": "调查当日"
+        }
+      ],
+      "papers": []
+    }
+  ]
+}

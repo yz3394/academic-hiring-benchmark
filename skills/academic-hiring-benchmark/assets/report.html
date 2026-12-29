@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>求职竞争力调查</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193834;--green:#08655b;--muted:#526963;--line:#d6e0d9;--paper:#fff;--warm:#984822}
+body{margin:0;background:#f6f6ef;color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{max-width:1210px;margin:auto;padding:0 clamp(14px,3vw,36px) 56px}
+a{color:var(--green);text-decoration-color:#8abbb0;text-underline-offset:4px}
+a:hover,summary:hover{color:var(--warm)}
+button,select{font:inherit;cursor:pointer;color:var(--ink);background:white;border:1px solid #aec5bb;border-radius:6px;padding:6px 10px;max-width:100%}
+button:hover,select:hover{border-color:var(--green);color:var(--green)}
+nav,.row,.links,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+nav{padding:18px 0;font-weight:600;font-size:14px}
+nav a:first-of-type{margin-left:auto}
+header{padding:clamp(19px,3vw,36px);border-radius:16px;background:#113f39;color:white}
+header small{color:#c5edda;letter-spacing:.05em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3vw,38px);margin:6px 0 10px;line-height:1.35}
+h2{margin:30px 0 12px;font-size:22px}
+h2 span{color:#99743b;font-size:15px;margin-right:12px}
+h3{font-size:18px}
+small,.note,.links,.badge{font-size:13px;color:var(--muted)}
+article,.panel{border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,23px);background:var(--paper);margin:10px 0}
+article p{margin:7px 0;white-space:pre-line}
+article b,summary,.next{color:var(--green)}
+.row{justify-content:space-between}
+summary{cursor:pointer;font-weight:600}
+.links{margin-top:10px}
+.gate,.paper{display:grid;gap:6px 15px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+.gate{grid-template-columns:1fr 1fr 3fr}
+.paper{grid-template-columns:100px 3fr 1.6fr 1.1fr;font-size:14px}
+.paper small{display:block;margin-top:3px}
+details{padding-top:7px}
+details[open]>summary{margin-bottom:10px}
+.off,.off a{color:var(--muted)}
+.off .reason,.alert{color:var(--warm)}
+.filters{align-items:flex-end;gap:8px 11px;margin-bottom:12px}
+label{max-width:100%;min-width:0}
+.filters select{display:block;max-width:min(100%,275px);margin-top:3px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);margin:15px 0 10px;gap:8px}
+#stats div{padding:12px 14px;background:#edf4ef;border-radius:8px}
+#stats strong{display:block;font-size:24px;color:var(--green)}
+.badge{background:#eef2ed;padding:3px 8px;border-radius:5px}
+.self{background:#f0f8f2;border-color:#8eb9a3}
+.score{font-weight:600;font-size:16px}
+.cutline{margin-top:7px;font-size:14px}
+.cutline select{margin-right:9px}
+.printonly{display:none}
+@media(max-width:740px){
+nav{gap:10px}nav strong{width:100%}nav a:first-of-type{margin:0}
+#stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#stats div{padding:9px}
+.paper,.gate{grid-template-columns:1fr 1fr}
+.gate span,.paper .work{grid-column:1/-1}
+.paper .work{grid-row:1}
+.paper .reason{grid-column:1/-1}
+.filters label{width:100%}.filters select{width:100%;max-width:100%}
+}
+@media print{
+main{padding:0}body,.panel,article,header,.self{color:#111;background:white;font-size:11pt}
+header{padding:0}header small{color:#333}
+nav,button,.filters,.cutline select{display:none}
+.printonly{display:block}
+h1,h2,h3,summary{break-after:avoid}.gate,.paper,#stats{break-inside:avoid}
+article,.panel{padding:10px}
+}
+</style>
+</head>
+<body>
+<main id="top">
+<nav><strong>求职研究　/　岗位与履历</strong><a href="#jobs">岗位判断</a><a href="#compare">成果对照</a><a href="#records">逐人证据</a><button id="print">打印当前视图</button></nav>
+<header><small id="meta"></small><h1></h1><p id="overview"></p></header>
+<section id="jobs">
+<h2><span>01</span>哪些岗位值得投入</h2>
+<div id="decisions"></div>
+</section>
+<section id="compare">
+<h2><span>02</span>对照求职时可核实的成果</h2>
+<div class="panel">
+<div class="filters">
+<label>单位<select id="unit"></select></label>
+<label>证据<select id="status"></select></label>
+<label>可比程度<select id="group"></select></label>
+<label>年份<select id="year"></select></label>
+<label>署名口径<select id="mode"><option value="0">首位，含共一排首</option><option value="1">再含后位共一</option><option value="2">再含通讯与共同通讯</option></select></label>
+<button id="all">显示全部证据与组别</button><button id="reset">恢复默认</button>
+</div>
+<p id="printview" class="printonly"></p>
+<p id="pool" class="note"></p>
+<div aria-live="polite"><div id="stats"></div><p id="hint" class="alert"></p></div>
+<p class="note" id="method"></p>
+</div>
+</section>
+<section><h2><span>03</span>逐人核对履历和论文</h2><div id="records"></div></section>
+<noscript>请在支持 JavaScript 的浏览器中打开这份离线报告。</noscript>
+<a href="#top">返回页首 ↑</a>
+</main>
+<script id="data" type="application/json">__DATA_JSON__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {title,as_of,period,zone_basis,units,people}=JSON.parse(el('data').textContent);
+const unitNames=new Map(units.map(u=>[u.id,u.name]));
+const subjects=people.filter(p=>p.status!=='本人');
+const selfRecord=people.filter(p=>p.status==='本人');
+const chosen=new Map();
+const escapeHTML=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;')
+  .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const E=escapeHTML;
+function link(text,url,local=false){
+  const ok=local ? /^[^\\/:?#%\x00-\x1f]+\.html$/i.test(url) : /^https?:\/\/[^\s]+$/i.test(url);
+  return ok ? `<a href="${E(url)}" ${local?'':'target="_blank" rel="noopener noreferrer"'}>${E(text)}</a>` : E(text);
+}
+const links=refs=>`<div class="links">${(refs||[]).map(([t,u])=>link(t,u)).join('')}</div>`;
+function inventory(list){
+  const n=status=>list.filter(p=>p.status===status).length;
+  return `拟聘 ${n('拟聘')} 人　·　仅到岗补充 ${n('到岗')} 人　·　待核 ${n('待核')} 人`;
+}
+document.title=document.querySelector('h1').textContent=title;
+el('meta').textContent=`${period}　/　调查截至 ${as_of}`;
+el('overview').textContent=`${units.length} 家单位　·　${inventory(subjects)}`;
+el('decisions').innerHTML=units.map(u=>`
+  <article>
+    <div class="row"><h3>${E(u.name)}</h3>${u.report?link('单独查看 ↗',u.report,true):''}</div>
+    <p><b>${E(u.decision)}</b></p>
+    <p class="note">${inventory(subjects.filter(p=>p.unit===u.id))}。 ${E(u.coverage)}</p>
+    <p><b>下一步　</b>${E(u.action)}</p>
+    <details ${units.length===1?'open':''}><summary>岗位条件与来源</summary>
+    ${u.gates.map(([k,v,why])=>`<div class="gate"><strong>${E(k)}</strong><b>${E(v)}</b><span>${E(why)}</span></div>`).join('')}
+    ${links(u.refs)}</details>
+  </article>`).join('');
+function options(id,values){
+  el(id).add(new Option('全部',''));
+  for(const [v,k] of values)el(id).add(new Option(k,v));
+}
+options('unit',[...unitNames]);
+options('year',[...new Set(subjects.map(p=>p.year).filter(Boolean))].sort().map(y=>[y,y]));
+options('status',[['拟聘','拟聘'],['到岗','仅到岗补充'],['待核','待核']]);
+options('group',['直接','相邻','另列','待核'].map(g=>[g,g]));
+el('method').textContent=`学术对照按各自比较日回溯五周年，限英文原研。分区依据为${zone_basis}。按人、按篇去重，数字为公开可核下限。0 代表暂未核到，未定分区不计作一区。本人、另列、待核与无可比数据者均不进入分母。拟聘不等于已到岗。切换口径只重算论文和样本统计，岗位建议依据初始调查。样本分布无法确定招聘门槛或录取概率。`;
+function cutOf(p){return p.cuts[chosen.get(String(p.id))??0]}
+function paperRow(paper,why,mode){
+  const tier=['0','1','2'].indexOf(why);
+  const active=tier>=0 && tier<=mode;
+  const reason=active?'计入':tier===-1?why:'当前署名口径排除';
+  return `<div class="paper ${active?'':'off'}">
+    <span>${E(paper.date||'日期待核')}</span>
+    <div class="work">${link(paper.title,paper.url)}
+      <small>${E(paper.journal)} · ${E(paper.type)} · ${paper.zone?E(paper.zone)+' 区':'分区待核'}</small>
+      ${paper.note?`<small>${E(paper.note)}</small>`:''}${paper.refs?.length?links(paper.refs):''}</div>
+    <span>${E(paper.roles.join('、'))}</span><strong class="reason">${E(reason)}</strong>
+  </div>`;
+}
+function card(p,mode,open){
+  const cut=cutOf(p), n=cut.counts?.[mode], own=p.status==='本人';
+  const label=n?`原研 ${n[0]} 篇　·　一区 ${n[1]} 篇${n[2]?'　·　分区待核 '+n[2]+' 篇':''}`:'暂不可比';
+  const tag=own?'本人参照':[unitNames.get(p.unit),p.year,p.status==='到岗'?'仅到岗补充':p.status,p.group].filter(Boolean).join(' · ');
+  const date=cut.date?`${cut.start} 至 ${cut.date}`:'截止日未核';
+  const selector=p.cuts.length>1?`<select data-cut aria-label="${E(p.name)}的比较节点">${p.cuts.map((c,i)=>
+    `<option value="${i}" ${cut===c?'selected':''}>${E(c.date||'待核')} · ${E(c.basis)}</option>`).join('')}</select>`:'';
+  return `<article data-person="${E(p.id)}" class="${own?'self':''}">
+    <div class="row"><h3>${E(p.name)} <span class="badge">${E(tag)}</span></h3><b class="score">${E(label)}</b></div>
+    <p>${E(p.job)}</p>
+    <div class="cutline">${selector}<span class="note">${E(date)}　/　${E(cut.basis)}</span></div>
+    <p>${E(p.assessment)}</p>
+    <details ${open?'open':''}><summary>培养经历、来源与 ${p.papers.length} 条论文记录</summary>
+      <p>${E(p.background)}</p>${links(p.refs)}
+      ${p.papers.map((paper,i)=>paperRow(paper,cut.why[i],mode)).join('')}
+    </details></article>`;
+}
+function median(ns){
+  if(!ns.length)return '—';
+  ns.sort((a,b)=>a-b);
+  const i=Math.floor(ns.length/2);
+  return ns.length%2?ns[i]:(ns[i-1]+ns[i])/2;
+}
+function refresh(){
+  const mode=Number(el('mode').value);
+  const match=(p,k)=>!el(k).value||String(p[k])===el(k).value;
+  const pool=subjects.filter(p=>match(p,'unit'));
+  const rows=pool.filter(p=>['year','status','group'].every(k=>match(p,k)));
+  const sample=rows.filter(p=>['拟聘','到岗'].includes(p.status)&&['直接','相邻'].includes(p.group))
+    .map(p=>cutOf(p).counts?.[mode]).filter(Boolean);
+  const n=sample.length;
+  el('printview').textContent=['unit','status','group','year','mode'].map(id=>el(id).selectedOptions[0].text).join('　/　');
+  el('pool').textContent=`所选单位各年合计　${inventory(pool)}。当前筛选显示 ${rows.length} 人，另有本人参照 ${selfRecord.length} 人。`;
+  el('stats').innerHTML=[['可比人数',n],['原研中位数',median(sample.map(a=>a[0]))],
+    ['一区中位数',median(sample.map(a=>a[1]))],['至少两篇一区',n?sample.filter(a=>a[1]>=2).length+' / '+n:'—']]
+    .map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('');
+  const hints=[];
+  if(!n)hints.push('当前无可统计的同组样本。可点“显示全部证据与组别”查看所选单位与年份内的其他线索。');
+  else if(n<5)hints.push('建议逐人核对小样本中的差异。');
+  if(n&&(!el('group').value||!el('status').value))hints.push('筛选范围已放宽，请留意证据和方向差异。');
+  if(sample.some(a=>a[2]>0))hints.push('样本中有论文分区待核。');
+  el('hint').textContent=hints.join(' ');
+  const opened=new Set([...el('records').querySelectorAll('details[open]')].map(x=>x.closest('article').dataset.person));
+  el('records').innerHTML=[...selfRecord,...rows].map(p=>card(p,mode,opened.has(String(p.id)))).join('');
+}
+el('records').addEventListener('change',event=>{
+  const select=event.target.closest('select[data-cut]');
+  if(!select)return;
+  const id=select.closest('article').dataset.person;
+  chosen.set(id,Number(select.value));
+  refresh();
+  [...el('records').querySelectorAll('article')].find(a=>a.dataset.person===id)?.querySelector('select')?.focus({preventScroll:true});
+});
+function reset(){
+  chosen.clear();
+  el('unit').value=el('year').value='';
+  el('status').value='拟聘';el('group').value='直接';el('mode').value='0';
+  refresh();
+}
+document.querySelector('.filters').addEventListener('change',refresh);
+el('all').onclick=()=>{el('group').value=el('status').value='';refresh()};
+el('reset').onclick=reset;
+el('print').onclick=()=>window.print();
+reset();
+</script>
+</body>
+</html>
